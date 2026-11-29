@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electronics QC Test Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Electronics QC Test Execution Simulator</h1>
+    <p>Week 2 - Quality Control Testing Protocols</p>
+</header>
+
+<div class="container">
+
+    <h2>Hardware Testing Entry</h2>
+
+    <form id="testForm">
+
+        <label>Product Name</label>
+        <input type="text" id="product" required>
+
+        <label>Board Serial Number</label>
+        <input type="text" id="serial" required>
+
+        <label>Operator Name</label>
+        <input type="text" id="operator" required>
+
+        <label>Test Date</label>
+        <input type="date" id="date" required>
+
+        <label>Testing Scenario</label>
+        <select id="scenario" required>
+            <option value="">Select Test</option>
+            <option>Visual Inspection</option>
+            <option>Solder Joint Inspection</option>
+            <option>Continuity Testing</option>
+            <option>Short Circuit Testing</option>
+            <option>Power-on Testing</option>
+            <option>Functional Testing</option>
+            <option>ESD Testing</option>
+        </select>
+
+        <label>Testing Instrument</label>
+        <input type="text" id="instrument" required>
+
+        <label>Measured Value / Observation</label>
+        <input type="text" id="measurement" required>
+
+        <label>Expected Value / Limit</label>
+        <input type="text" id="expected" required>
+
+        <label>Test Result</label>
+        <select id="result" required>
+            <option value="">Select Result</option>
+            <option>PASS</option>
+            <option>FAIL</option>
+        </select>
+
+        <label>Defect Remarks</label>
+        <textarea id="remarks"></textarea>
+
+        <button type="submit">Save Test Record</button>
+
+    </form>
+
+    <h2>Testing Summary</h2>
+
+    <div class="summary">
+        <div>Total Tests: <span id="total">0</span></div>
+        <div>Passed: <span id="passed">0</span></div>
+        <div>Failed: <span id="failed">0</span></div>
+    </div>
+
+    <h2>Test Records</h2>
+
+    <button onclick="exportCSV()">Export CSV</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Board ID</th>
+                <th>Test</th>
+                <th>Instrument</th>
+                <th>Measurement</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody id="records"></tbody>
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
